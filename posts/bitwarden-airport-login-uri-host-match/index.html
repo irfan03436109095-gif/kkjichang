@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="hangxian-guide" data-route-version="1.2.9">
+
+
+
+
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机 · 空空机场-精选推荐</title>
+<meta name="description" content="按 Bitwarden 官方文档核对机场账号的 URI、基础域名和 Host 匹配，用无须提交密码的两页对照缩小提示范围。">
+<meta name="keywords" content="Bitwarden URI 匹配,机场账号登录,密码自动填充,子域名核对,试用安全">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.kkjichang.cc/posts/bitwarden-airport-login-uri-host-match/">
+<meta property="og:title" content="Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机 · 空空机场-精选推荐">
+<meta property="og:description" content="按 Bitwarden 官方文档核对机场账号的 URI、基础域名和 Host 匹配，用无须提交密码的两页对照缩小提示范围。">
+<meta property="og:url" content="https://www.kkjichang.cc/posts/bitwarden-airport-login-uri-host-match/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="空空机场-精选推荐">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kkjichang.cc/assets/media/117503c0-3e72-4565-937f-19137edcf480.webp"><meta property="og:image:alt" content="Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机 · 空空机场-精选推荐">
+<meta name="twitter:description" content="按 Bitwarden 官方文档核对机场账号的 URI、基础域名和 Host 匹配，用无须提交密码的两页对照缩小提示范围。">
+<meta name="twitter:image" content="https://www.kkjichang.cc/assets/media/117503c0-3e72-4565-937f-19137edcf480.webp">
+
+<meta name="author" content="空空"><meta property="article:published_time" content="2026-12-09T09:25:18&#43;08:00"><meta property="article:modified_time" content="2026-12-09T09:25:51&#43;08:00"><meta property="article:tag" content="试用评估"><meta property="article:tag" content="隐私安全">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.kkjichang.cc/posts/bitwarden-airport-login-uri-host-match/#article","url":"https://www.kkjichang.cc/posts/bitwarden-airport-login-uri-host-match/","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kkjichang.cc/posts/bitwarden-airport-login-uri-host-match/"},"headline":"Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机","description":"按 Bitwarden 官方文档核对机场账号的 URI、基础域名和 Host 匹配，用无须提交密码的两页对照缩小提示范围。","inLanguage":"zh-CN","datePublished":"2026-12-09T09:25:18+08:00","dateModified":"2026-12-09T09:25:51+08:00","author":{"@type":"Person","name":"空空","url":"https:\/\/www.kkjichang.cc\/posts\/editorial-policy\/#heading-7"},"publisher":{"@type":"Organization","name":"空空机场-精选推荐","url":"https://www.kkjichang.cc/","logo":{"@type":"ImageObject","url":"https://www.kkjichang.cc/assets/media/bf8b244a-101b-4e58-a840-fc9080d57cbc.png"}},"image":"https://www.kkjichang.cc/assets/media/117503c0-3e72-4565-937f-19137edcf480.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kkjichang.cc/"},{"@type":"ListItem","position":2,"name":"Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机","item":"https://www.kkjichang.cc/posts/bitwarden-airport-login-uri-host-match/"}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/search.css"><script defer src="https://www.kkjichang.cc/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/skin.css"><link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/plans.css"><link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/network-tools.css"><link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/seo.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/reader.css">
+<link rel="icon" href="https://www.kkjichang.cc/assets/media/bf8b244a-101b-4e58-a840-fc9080d57cbc.png">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/artalk.css"><script defer src="https://www.kkjichang.cc/assets/theme/artalk.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/theme.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/reader.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/viewer.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.kkjichang.cc/assets/theme/interactions.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/layout.js"></script><script defer src="https://www.kkjichang.cc/assets/theme/plans.js"></script><script defer src="https://www.kkjichang.cc/assets/theme/network-tools.js"></script><script defer src="https://www.kkjichang.cc/assets/theme/seo.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NFK4RK4Q9N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NFK4RK4Q9N');
+</script>
+
+<style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
+
+<script defer src="https://www.kkjichang.cc/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-NFK4RK4Q9N" data-site-hosts="www.kkjichang.cc"></script></head>
+
+<body class="reader-page route-page article-page" data-route-home="https://www.kkjichang.cc/" data-route-article-slug="bitwarden-airport-login-uri-host-match">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://www.kkjichang.cc/"><span class="brand-logo" style="background-image:url('https://www.kkjichang.cc/assets/media/bf8b244a-101b-4e58-a840-fc9080d57cbc.png')" aria-hidden="true"></span><span>空空机场-精选推荐</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://www.kkjichang.cc/">首页</a><a href="https://www.kkjichang.cc/categories/recommendations/">机场推荐</a><a href="https://www.kkjichang.cc/posts/flybit-99ba-comparison/">试用对比</a><a href="https://www.kkjichang.cc/categories/plans-budget/">套餐与预算</a><a href="https://www.kkjichang.cc/categories/client-start/">客户端上手</a><a href="https://www.kkjichang.cc/categories/network-quality/">网络体验</a><a href="https://www.kkjichang.cc/categories/help-security/">排障与安全</a><a href="https://www.kkjichang.cc/posts/editorial-policy/">关于本站</a><a href="https://www.kkjichang.cc/posts/network-tools/">在线工具</a></nav>
+<a class="search-toggle" href="https://www.kkjichang.cc/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="shell route-shell article-shell" data-has-toc="true">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.kkjichang.cc/">空空机场-精选推荐</a></li><li><span aria-current="page">Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机</span></li></ol></nav>
+
+
+
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>选购与使用指南</div>
+<h1 data-pagefind-meta="title">Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机</h1>
+<div class="metadata" data-pagefind-ignore><a class="route-author" rel="author" href="https://www.kkjichang.cc/posts/editorial-policy/#heading-7">空空</a><time datetime="2026-12-09T09:25:18&#43;08:00">2026-12-09</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.kkjichang.cc/categories/help-security/">排障与安全</a></div>
+</header>
+
+<div class="prose"><p>试用机场时，从收藏夹打开帮助页，Bitwarden 也提示面板账号。桌面浏览器扩展会将当前页面与登录项保存的 URI 比对。官方文档中的「基础域名」（Base domain）会把同一基础域名的不同子域放进提示范围，「主机」（Host）则按主机名及显式指定的端口匹配。先确认实际的官方登录主机，再缩小这一条记录的范围。</p>
+<h2 id="heading">先核对主机，再编辑单个登录项</h2>
+<ol>
+<li>从自己留存的官方入口打开面板，核对最后出现的 HTTPS 登录页。主机名取地址栏里的域名部分。若已有正式的独立单点登录入口，分别核实每个主机的用途。</li>
+<li>打开 Bitwarden 桌面浏览器扩展，编辑现有登录项，逐个看「网站（URI）」字段。提示仍然出现时，也核对是否有另一个登录项或浏览器自带的密码管理器在弹出建议。</li>
+<li>仅当该记录应在一个已核实的登录主机使用时，在这个 URI 旁的设置中把匹配方式设为「主机」（Host）。保存完整的 HTTPS 地址，若官方使用非默认端口就一并核对端口。保持账户全局默认设置，避免牵连其他服务。若有多个正式登录主机，逐个验证后分开登记各自的 URI。</li>
+</ol>
+<p><img src="https://www.kkjichang.cc/assets/media/117503c0-3e72-4565-937f-19137edcf480.webp" alt="同一基础域名分出登录页和帮助页，钥匙只标记登录页"></p>
+<p><em>示意图。将密码提示限定在已经核实的登录主机。</em></p>
+<h2 id="heading-1">用两个标签页验收提示范围</h2>
+<p>以保留的示例域为例，登录页是 <code>https://panel.example.com/login</code>，同一基础域下的帮助页是 <code>https://help.example.com/</code>。把示例换成自己已确认的服务地址，选择 Host 后分别访问两个页面，打开扩展核对登录项是否列为当前页面的建议。登录主机应仍有提示，帮助主机不应因为这条 URI 而提示。只看建议列表即可，无需把密码填入帮助页，再单独从已核验登录入口完成一次正常登录。</p>
+<p>Host 匹配覆盖同一主机的不同路径，且匹配规则本身并不保证 HTTPS。即使扩展推荐某一条记录，填写前仍要核对地址栏里的 HTTPS 和完整主机名。若登录路径经常带回跳参数，先从可信书签进入，在示例中也无需把动态参数写进密码库。手机端自动填充存在平台差异，以上验收以桌面扩展为范围。</p>
+<p>试用时保留一条简短记录「已确认的登录主机 / 帮助页是否出现候选 / 登录是否成功」，用它判断日后面板改址是否需要更新。求助只描述主机和现象，密码库内容、密码及验证码留在本地。</p>
+<h2 id="heading-2">来源</h2>
+<p>核验日期 2026-12-09（北京时间）。</p>
+<ul>
+<li><a href="https://bitwarden.com/help/uri-match-detection/">Bitwarden 登录 URI 及匹配规则</a></li>
+</ul>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.kkjichang.cc/tags/trial-evaluation/"># 试用评估</a><a href="https://www.kkjichang.cc/tags/privacy/"># 隐私安全</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.kkjichang.cc/posts/airport-recommendation-start/">← 上一篇</a><a href="https://www.kkjichang.cc/posts/passkey-phone-change-account-access-check/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+
+<div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先核对主机，再编辑单个登录项</a><a class="level-2" href="#heading-1">用两个标签页验收提示范围</a><a class="level-2" href="#heading-2">来源</a></nav></aside>
+<aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.kkjichang.cc/assets/media/cf3efb59-780b-4ee7-8c28-88688bbfe909.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>FlyBit</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a><a class="ad-card ad-card-mixed" href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer" aria-label="99吧 · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.kkjichang.cc/assets/media/44185d98-0fd5-4ee7-84af-bb66a0ad4f06.jpg" alt="99吧 · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>99吧</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a></aside></div>
+
+</main>
+
+<footer class="site-footer route-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<p class="referral-disclosure">推广说明：机场邀请链接可能为推荐方带来奖励。账户、付款与售后由对应服务商提供。</p>
+</footer>
+
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.kkjichang.cc/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.kkjichang.cc/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.kkjichang.cc/pagefind/" base-url="https://www.kkjichang.cc/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/db679a87-324d-4004-81b2-a88de7c2b989/","pageTitle":"Bitwarden 在机场帮助页也提示密码？把匹配范围缩到登录主机","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-18168b00-48e0-484a-a5f6-8b375bc72958","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
