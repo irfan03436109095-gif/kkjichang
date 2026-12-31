@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="hangxian-guide" data-route-version="1.2.9">
+
+
+
+
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ping 很低，一上传文件就卡？用负载延迟和抖动找原因 · 空空机场-精选推荐</title>
+<meta name="description" content="上传文件时游戏延迟高、语音卡顿，平时 Ping 却很低？用家庭网络对照实验读取上传负载延迟和抖动，分清网络排队、Wi-Fi 干扰与本机负担。">
+<meta name="keywords" content="一上传文件就卡,上传占满带宽游戏延迟高,负载延迟高怎么办,网络抖动怎么看,缓冲膨胀,网盘上传限速">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.kkjichang.cc/posts/loaded-latency-upload-lag/">
+<meta property="og:title" content="Ping 很低，一上传文件就卡？用负载延迟和抖动找原因 · 空空机场-精选推荐">
+<meta property="og:description" content="上传文件时游戏延迟高、语音卡顿，平时 Ping 却很低？用家庭网络对照实验读取上传负载延迟和抖动，分清网络排队、Wi-Fi 干扰与本机负担。">
+<meta property="og:url" content="https://www.kkjichang.cc/posts/loaded-latency-upload-lag/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="空空机场-精选推荐">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kkjichang.cc/assets/media/68337e66-e51a-4040-8898-6197f771716e.png"><meta property="og:image:alt" content="Ping 很低，一上传文件就卡？用负载延迟和抖动找原因">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ping 很低，一上传文件就卡？用负载延迟和抖动找原因 · 空空机场-精选推荐">
+<meta name="twitter:description" content="上传文件时游戏延迟高、语音卡顿，平时 Ping 却很低？用家庭网络对照实验读取上传负载延迟和抖动，分清网络排队、Wi-Fi 干扰与本机负担。">
+<meta name="twitter:image" content="https://www.kkjichang.cc/assets/media/68337e66-e51a-4040-8898-6197f771716e.png">
+
+<meta name="author" content="空空"><meta property="article:published_time" content="2026-12-18T22:06:02&#43;08:00"><meta property="article:modified_time" content="2026-12-18T22:06:58&#43;08:00"><meta property="article:tag" content="网络测速"><meta property="article:tag" content="故障排查"><meta property="article:tag" content="多设备">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.kkjichang.cc/posts/loaded-latency-upload-lag/#article","url":"https://www.kkjichang.cc/posts/loaded-latency-upload-lag/","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kkjichang.cc/posts/loaded-latency-upload-lag/"},"headline":"Ping 很低，一上传文件就卡？用负载延迟和抖动找原因","description":"上传文件时游戏延迟高、语音卡顿，平时 Ping 却很低？用家庭网络对照实验读取上传负载延迟和抖动，分清网络排队、Wi-Fi 干扰与本机负担。","inLanguage":"zh-CN","datePublished":"2026-12-18T22:06:02+08:00","dateModified":"2026-12-18T22:06:58+08:00","author":{"@type":"Person","name":"空空","url":"https:\/\/www.kkjichang.cc\/posts\/editorial-policy\/#heading-7"},"publisher":{"@type":"Organization","name":"空空机场-精选推荐","url":"https://www.kkjichang.cc/","logo":{"@type":"ImageObject","url":"https://www.kkjichang.cc/assets/media/bf8b244a-101b-4e58-a840-fc9080d57cbc.png"}},"image":"https://www.kkjichang.cc/assets/media/68337e66-e51a-4040-8898-6197f771716e.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kkjichang.cc/"},{"@type":"ListItem","position":2,"name":"Ping 很低，一上传文件就卡？用负载延迟和抖动找原因","item":"https://www.kkjichang.cc/posts/loaded-latency-upload-lag/"}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/search.css"><script defer src="https://www.kkjichang.cc/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/skin.css"><link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/plans.css"><link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/network-tools.css"><link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/seo.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/reader.css">
+<link rel="icon" href="https://www.kkjichang.cc/assets/media/bf8b244a-101b-4e58-a840-fc9080d57cbc.png">
+<link rel="stylesheet" href="https://www.kkjichang.cc/assets/theme/artalk.css"><script defer src="https://www.kkjichang.cc/assets/theme/artalk.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/theme.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/reader.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/viewer.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.kkjichang.cc/assets/theme/interactions.js"></script>
+<script defer src="https://www.kkjichang.cc/assets/theme/layout.js"></script><script defer src="https://www.kkjichang.cc/assets/theme/plans.js"></script><script defer src="https://www.kkjichang.cc/assets/theme/network-tools.js"></script><script defer src="https://www.kkjichang.cc/assets/theme/seo.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NFK4RK4Q9N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NFK4RK4Q9N');
+</script>
+
+<style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
+
+<script defer src="https://www.kkjichang.cc/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-NFK4RK4Q9N" data-site-hosts="www.kkjichang.cc"></script></head>
+
+<body class="reader-page route-page article-page" data-route-home="https://www.kkjichang.cc/" data-route-article-slug="loaded-latency-upload-lag">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://www.kkjichang.cc/"><span class="brand-logo" style="background-image:url('https://www.kkjichang.cc/assets/media/bf8b244a-101b-4e58-a840-fc9080d57cbc.png')" aria-hidden="true"></span><span>空空机场-精选推荐</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://www.kkjichang.cc/">首页</a><a href="https://www.kkjichang.cc/categories/recommendations/">机场推荐</a><a href="https://www.kkjichang.cc/posts/flybit-99ba-comparison/">试用对比</a><a href="https://www.kkjichang.cc/categories/plans-budget/">套餐与预算</a><a href="https://www.kkjichang.cc/categories/client-start/">客户端上手</a><a href="https://www.kkjichang.cc/categories/network-quality/">网络体验</a><a href="https://www.kkjichang.cc/categories/help-security/">排障与安全</a><a href="https://www.kkjichang.cc/posts/editorial-policy/">关于本站</a><a href="https://www.kkjichang.cc/posts/network-tools/">在线工具</a></nav>
+<a class="search-toggle" href="https://www.kkjichang.cc/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="shell route-shell article-shell" data-has-toc="true">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.kkjichang.cc/">空空机场-精选推荐</a></li><li><span aria-current="page">Ping 很低，一上传文件就卡？用负载延迟和抖动找原因</span></li></ol></nav>
+
+
+
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>选购与使用指南</div>
+<h1 data-pagefind-meta="title">Ping 很低，一上传文件就卡？用负载延迟和抖动找原因</h1>
+<div class="metadata" data-pagefind-ignore><a class="route-author" rel="author" href="https://www.kkjichang.cc/posts/editorial-policy/#heading-7">空空</a><time datetime="2026-12-18T22:06:02&#43;08:00">2026-12-18</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.kkjichang.cc/categories/network-quality/">网络体验</a></div>
+</header>
+
+<div class="prose"><p><strong>先暂停网盘上传，再恢复一次，听听家里另一台设备的语音会不会跟着变差。</strong> 如果每次上传开始，语音就慢半拍，暂停后很快恢复，值得查的是上行繁忙时小数据包要等多久。平时测到的低 Ping 只能反映测量当时的情况。</p>
+<h2 id="heading">同一个家里，用两台设备做三轮对照</h2>
+<p>找一段不会影响正式会议的时间。让电脑负责上传，另一台设备连同一个家庭路由器，和知情的朋友做一次简短语音测试。把上传和通话分开，就能减少上传软件占用同一台电脑处理器造成的干扰。</p>
+<p>准备一份原本就打算备份、可以暂停且不含敏感信息的文件。选一个能让上传持续一小段时间的任务。三轮保持通话对象、设备位置和网络设置相同。若在评估机场线路，先固定节点和规则，确认哪些应用会经过它。</p>
+<ol>
+<li><strong>暂停同步一分钟。</strong> 正常说话，记下是否抢话、有无断音。如果通话软件能显示往返延迟、抖动和丢包，一并记录。</li>
+<li><strong>恢复上传一分钟。</strong> 等上传速度稳定后，用同样的说话节奏交谈，观察另一台设备的变化。若文件提前传完，记下真正忙碌的时长。</li>
+<li><strong>再次暂停一分钟。</strong> 看通话能否恢复。若只有第二轮差，再重复一组，排除碰巧出现的一次卡顿。</li>
+</ol>
+<h2 id="heading-1">看懂负载延迟和抖动的差别</h2>
+<p>想单独测网络时，先结束通话、暂停备份，让测速工具自己制造负载。<a href="https://speed.cloudflare.com/">Cloudflare 的测速页</a>会显示延迟和抖动，页面也提示一次测试可能消耗多达 200 MB 流量。不确定用量时可以先算算<a href="/posts/speedtest-data-usage/">一次测速会消耗多少流量</a>。流量紧张时，直接用刚才的通话记录即可。</p>
+<p>读结果时，找出空闲和上传期间的往返延迟，单位都是毫秒。以下是假设的一组读数，用来演示计算。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>空闲时</th>
+<th>上传时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>往返延迟</td>
+<td>18 毫秒</td>
+<td>168 毫秒</td>
+</tr>
+<tr>
+<td>抖动</td>
+<td>3 毫秒</td>
+<td>22 毫秒</td>
+</tr>
+</tbody>
+</table>
+<p>上传时往返多等了 150 毫秒。抖动描述的是连续测量值起伏多大。即便每次都稳定地慢 150 毫秒，抖动也可能很小。若某次很快、下一次又很慢，语音接收端就更难按时播放。可以对照 <a href="https://blog.cloudflare.com/how-does-cloudflares-speed-test-really-work">Cloudflare 对测速方法的说明</a>。测速服务器和通话服务器可能走不同路径，不能把表里的差值直接加到通话延迟上。</p>
+<h2 id="heading-2">找到一个能用的上传速度</h2>
+<p>上行接近满载时，设备可能把待发数据排成长队，通话包也要等待。队列积压过多造成的额外延迟常被称为缓冲膨胀。仅凭一组数字，还不能确定排队发生在哪里。</p>
+<p>若上传软件支持限速，可以先把上限设为刚才稳定上传速度的一半。比如软件显示每秒 4 MB，就先试每秒 2 MB。若通话恢复，逐步调高上限，找到既能备份又能顺畅通话的速度。测完恢复原值，或把同步安排在会后。</p>
+<p>如果改用网线连接上传电脑后明显好转，优先排查无线环境。若只有上传电脑自己卡，检查本机资源占用。如果暂停上传后通话仍然断续，继续看<a href="/posts/airport-video-meeting-udp-check/">会议统计和丢包记录</a>。每天晚间都遇到同类问题，可以借用<a href="/posts/evening-airport-test-log/">晚高峰记录表</a>加一栏“当时家里谁在上传”。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.kkjichang.cc/tags/network-test/"># 网络测速</a><a href="https://www.kkjichang.cc/tags/troubleshooting/"># 故障排查</a><a href="https://www.kkjichang.cc/tags/multiple-devices/"># 多设备</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.kkjichang.cc/posts/renewal-data-reset-date/">← 上一篇</a><a href="https://www.kkjichang.cc/posts/phone-subscription-transfer/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+
+<div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">同一个家里，用两台设备做三轮对照</a><a class="level-2" href="#heading-1">看懂负载延迟和抖动的差别</a><a class="level-2" href="#heading-2">找到一个能用的上传速度</a></nav></aside>
+<aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.kkjichang.cc/assets/media/cf3efb59-780b-4ee7-8c28-88688bbfe909.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>FlyBit</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a><a class="ad-card ad-card-mixed" href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer" aria-label="99吧 · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.kkjichang.cc/assets/media/44185d98-0fd5-4ee7-84af-bb66a0ad4f06.jpg" alt="99吧 · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>99吧</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a></aside></div>
+
+</main>
+
+<footer class="site-footer route-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<p class="referral-disclosure">推广说明：机场邀请链接可能为推荐方带来奖励。账户、付款与售后由对应服务商提供。</p>
+</footer>
+
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.kkjichang.cc/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.kkjichang.cc/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.kkjichang.cc/pagefind/" base-url="https://www.kkjichang.cc/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/8fae745f-4d45-452e-bcff-d13f00b56ea7/","pageTitle":"Ping 很低，一上传文件就卡？用负载延迟和抖动找原因","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-18168b00-48e0-484a-a5f6-8b375bc72958","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
